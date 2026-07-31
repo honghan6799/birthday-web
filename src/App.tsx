@@ -1232,7 +1232,7 @@ Mong cho em sẽ tìm được người bạn, sẵn sàng đồng hành cùng e
 trong hành trình sắp tới.
 Mong cho em an yên ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧ 
 Chị yêu em („• ֊ •„)੭ ₍₍⚞(˶˃ ꒳ ˂˶)⚟⁾⁾ 
-Cô gái sau này của em sẽ code cái web xịn hơn cho e nhe hjhj
+Cô gái sau này của em sẽ code cái web xịn hơn choa e 
 
 
     </p>
