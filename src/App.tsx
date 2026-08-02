@@ -9,7 +9,42 @@ import image25 from "./assets/25.png";
 import image09 from "./assets/09.png";
 import image10 from "./assets/10.png";
 const MUSIC_URL = "https://www.youtube.com/watch?v=3k42p2jHq9E";
-
+<div
+  style={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "40px",
+    justifyContent: "center",
+    alignItems: "flex-start",
+  }}
+>
+  <iframe
+    width="360"
+    height="203"
+    src="https://www.youtube.com/embed/QgM0BnfF91Y"
+    title=""
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+    style={{
+      borderRadius: "18px",
+      border: "none",
+      boxShadow: "0 12px 30px rgba(0,0,0,.15)",
+    }}
+  />
+  <iframe
+    width="360"
+    height="203"
+    src="https://www.youtube.com/embed/-z0kdsATNHo"
+    title="Second video"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+    style={{
+      borderRadius: "18px",
+      border: "none",
+      boxShadow: "0 12px 30px rgba(0,0,0,.15)",
+    }}
+  />
+</div>
 function App() {
   const [opened, setOpened] = useState(false);
   const [openLetter, setOpenLetter] = useState(false);
@@ -26,7 +61,29 @@ function App() {
   const [flipDirection, setFlipDirection] = useState<"next" | "prev">("next");
   const [selectedMemory, setSelectedMemory] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+const [dayCount, setDayCount] = useState(0);
+const targetDays = 8035; // ngày Thành Đạt được sinh ra
 
+useEffect(() => {
+  if (page !== 2) return;
+  let start = 0;
+  const duration = 1800; // ms, 0
+  const stepTime = 16;
+  const steps = duration / stepTime;
+  const increment = targetDays / steps;
+
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= targetDays) {
+      setDayCount(targetDays);
+      clearInterval(timer);
+    } else {
+      setDayCount(Math.floor(start));
+    }
+  }, stepTime);
+
+  return () => clearInterval(timer);
+}, [page]);
   const handleTurnPage = () => {
     setIsTransitioning(true);
     setTimeout(() => {
@@ -501,7 +558,7 @@ trăng khuyết bình an
         <div
           style={{
             height: "100vh",
-            background: "linear-gradient(135deg, #fdf5e6 0%, #f7ead8 45%, #efe0c8 100%)",
+            background: "linear-gradient(135deg, #FDF6EC 0%, #FBF0E4 45%, #F7DCE3 100%)",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
@@ -518,9 +575,9 @@ trăng khuyết bình an
               width: "min(92vw, 620px)",
               padding: "28px 24px",
               borderRadius: "24px",
-              background: "rgba(255,250,245,0.82)",
-              border: "3px solid rgba(120,80,40,0.35)",
-              boxShadow: "0 20px 45px rgba(70,40,20,0.2)",
+              background: "linear-gradient(160deg, #FBDCE3 0%, #F7C9D4 100%)",
+              border: "3px solid rgba(216,138,158,0.5)",
+              boxShadow: "0 20px 45px rgba(140,60,90,0.22)",
               textAlign: "center",
               backdropFilter: "blur(6px)",
               position: "relative",
@@ -532,7 +589,7 @@ trăng khuyết bình an
               style={{
                 position: "absolute",
                 inset: "10px",
-                border: "1px dashed rgba(120,80,40,0.35)",
+                border: "1px dashed rgba(216,138,158,0.55)",
                 borderRadius: "18px",
                 pointerEvents: "none",
               }}
@@ -555,7 +612,7 @@ trăng khuyết bình an
                     height: '6px',
                     borderRadius: '50%',
                     background: 'rgba(255, 255, 255, 0.95)',
-                    boxShadow: '0 0 14px rgba(255, 220, 140, 0.85)',
+                    boxShadow: '0 0 14px rgba(255, 194, 243, 0.85)',
                     opacity: 0,
                     animation: `sparkleDrift 3.6s ease-in-out ${index * 0.3}s infinite`,
                   }}
@@ -569,8 +626,8 @@ trăng khuyết bình an
                 left: "12px",
                 width: "40px",
                 height: "40px",
-                borderTop: "3px solid rgba(120,80,40,0.35)",
-                borderLeft: "3px solid rgba(120,80,40,0.35)",
+                borderTop: "3px solid rgba(216,138,158,0.6)",
+                borderLeft: "3px solid rgba(216,138,158,0.6)",
                 borderRadius: "10px",
               }}
             />
@@ -581,8 +638,8 @@ trăng khuyết bình an
                 right: "12px",
                 width: "40px",
                 height: "40px",
-                borderTop: "3px solid rgba(120,80,40,0.35)",
-                borderRight: "3px solid rgba(120,80,40,0.35)",
+                borderTop: "3px solid rgba(216,138,158,0.6)",
+                borderRight: "3px solid rgba(216,138,158,0.6)",
                 borderRadius: "10px",
               }}
             />
@@ -593,8 +650,8 @@ trăng khuyết bình an
                 left: "12px",
                 width: "40px",
                 height: "40px",
-                borderBottom: "3px solid rgba(120,80,40,0.35)",
-                borderLeft: "3px solid rgba(120,80,40,0.35)",
+                borderBottom: "3px solid rgba(216,138,158,0.6)",
+                borderLeft: "3px solid rgba(216,138,158,0.6)",
                 borderRadius: "10px",
               }}
             />
@@ -605,24 +662,35 @@ trăng khuyết bình an
                 right: "12px",
                 width: "40px",
                 height: "40px",
-                borderBottom: "3px solid rgba(120,80,40,0.35)",
-                borderRight: "3px solid rgba(120,80,40,0.35)",
+                borderBottom: "3px solid rgba(216,138,158,0.6)",
+                borderRight: "3px solid rgba(216,138,158,0.6)",
                 borderRadius: "10px",
               }}
             />
-            <h1 style={{ margin: "0 0 8px", color: "#7a4b2a", fontSize: "28px", animation: "shineText 3.5s ease-in-out infinite" }}>📸 Your day</h1>
-            <h2 style={{ margin: "0 0 20px", color: "#8f5c2f", fontSize: "20px", letterSpacing: '0.8px' }}>12.07.2004 - 12.07.2026</h2>
+            <h1 style={{ margin: "0 0 8px", color: "#4A3226", fontSize: "28px", animation: "shineText 3.5s ease-in-out infinite" }}>📸 Your day</h1>
+            <h2 style={{ margin: "0 0 20px", color: "#5C4033", fontSize: "20px", letterSpacing: '0.8px' }}>12.07.2004 - 12.07.2026</h2>
+           <p
+  style={{
+    margin: "0 0 20px",
+    color: "#E85D8A",
+    fontSize: "16px",
+    fontFamily: "'Palatino Linotype', 'Book Antiqua', serif",
+    letterSpacing: "0.5px",
+  }}
+>
+  ✨ {dayCount.toLocaleString()} ngày Thành Đạt được sinh ra ✨
+</p>
             <button
               onClick={handleOpenAlbum}
               style={{
                 padding: "16px 24px",
                 borderRadius: "8px",
-                border: "2px solid rgba(120,80,40,0.3)",
-                background: "linear-gradient(135deg, #fff6d8, #e8c98e)",
-                color: "#6b3d1d",
+                border: "2px solid rgba(232,93,138,0.4)",
+                background: "linear-gradient(135deg, #E85D8A, #F06292)",
+                color: "#FFF7F9",
                 fontSize: "18px",
                 cursor: "pointer",
-                boxShadow: "0 8px 18px rgba(120,80,40,0.16)",
+                boxShadow: "0 8px 18px rgba(140,60,90,0.25)",
                 fontFamily: "'Palatino Linotype', 'Book Antiqua', 'URW Palladio L', serif",
                 transform: "rotate(-3deg)",
                 letterSpacing: "0.6px",
@@ -632,18 +700,18 @@ trăng khuyết bình an
               }}
               onMouseEnter={(event) => {
                 (event.currentTarget as HTMLButtonElement).style.transform = 'rotate(-3deg) scale(1.03)';
-                (event.currentTarget as HTMLButtonElement).style.boxShadow = '0 12px 24px rgba(120,80,40,0.22)';
+                (event.currentTarget as HTMLButtonElement).style.boxShadow = '0 12px 24px rgba(140,60,90,0.32)';
               }}
               onMouseLeave={(event) => {
                 (event.currentTarget as HTMLButtonElement).style.transform = 'rotate(-3deg) scale(1)';
-                (event.currentTarget as HTMLButtonElement).style.boxShadow = '0 8px 18px rgba(120,80,40,0.16)';
+                (event.currentTarget as HTMLButtonElement).style.boxShadow = '0 8px 18px rgba(140,60,90,0.25)';
               }}
             >
               <span
                 style={{
                   position: "absolute",
                   inset: "4px",
-                  border: "1px dashed rgba(120,80,40,0.35)",
+                  border: "1px dashed rgba(255,255,255,0.5)",
                   borderRadius: "6px",
                   pointerEvents: "none",
                 }}
@@ -657,21 +725,21 @@ trăng khuyết bình an
                 padding: "10px 20px",
                 border: "none",
                 background: "transparent",
-                color: "#8f5c2f",
+                color: "#8B5A6B",
                 fontSize: "24px",
                 cursor: "pointer",
                 fontFamily: "'Palatino Linotype', 'Book Antiqua', 'URW Palladio L', serif",
               }}
             >
-              → Next : Memory Board
+              → Next
             </button>
           </div>
-          {albumOpen && (
+{albumOpen && (
             <div
               style={{
                 position: "fixed",
                 inset: 0,
-                background: "linear-gradient(135deg, rgba(120,75,39,0.35), rgba(90,55,25,0.45))",
+                background: "linear-gradient(135deg, rgba(216,138,158,0.35), rgba(140,60,90,0.45))",
                 backdropFilter: "blur(6px)",
                 display: "flex",
                 justifyContent: "center",
@@ -698,7 +766,7 @@ trăng khuyết bình an
                       width: index % 2 === 0 ? "8px" : "6px",
                       height: index % 2 === 0 ? "8px" : "6px",
                       borderRadius: "50%",
-                      background: index % 3 === 0 ? "#f9a8d4" : index % 3 === 1 ? "#ffd166" : "#7dd3fc",
+                      background: index % 3 === 0 ? "#f9a8d4" : index % 3 === 1 ? "#ffd8a8" : "#f7c9d4",
                       boxShadow: "0 0 10px rgba(255,255,255,0.7)",
                       animation: `fireworks 2.2s ease-out ${index * 0.07}s forwards`,
                       opacity: 0,
@@ -711,8 +779,8 @@ trăng khuyết bình an
                   width: "min(94vw, 760px)",
                   height: "min(90vh, 640px)",
                   padding: "28px 24px",
-                  background: "linear-gradient(135deg, #fdf5e6 0%, #f7ead8 45%, #efe0c8 100%)",
-                  boxShadow: "0 25px 50px rgba(70,40,20,0.25)",
+                  background: "linear-gradient(135deg, #FDF6EC 0%, #FBF0E4 45%, #F7DCE3 100%)",
+                  boxShadow: "0 25px 50px rgba(140,60,90,0.28)",
                   textAlign: "center",
                   animation: "popIn 0.35s ease",
                   position: "relative",
@@ -721,7 +789,7 @@ trăng khuyết bình an
                   flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
-                  border: "2px solid rgba(109,74,37,0.35)",
+                  border: "2px solid rgba(216,138,158,0.5)",
                   borderRadius: "28px",
                 }}
               >
@@ -730,9 +798,9 @@ trăng khuyết bình an
                     width: "min(88vw, 420px)",
                     padding: "16px",
                     borderRadius: "22px",
-                    background: "rgba(255,255,255,0.6)",
-                    border: "1px solid rgba(120,80,40,0.18)",
-                    boxShadow: "inset 0 0 18px rgba(120,80,40,0.08)",
+                    background: "rgba(251,220,227,0.55)",
+                    border: "1px solid rgba(216,138,158,0.35)",
+                    boxShadow: "inset 0 0 18px rgba(140,60,90,0.1)",
                     backdropFilter: "blur(4px)",
                     marginBottom: "18px",
                   }}
@@ -747,20 +815,21 @@ trăng khuyết bình an
                       marginBottom: "12px",
                       objectFit: "contain",
                       maxHeight: "430px",
-                      boxShadow: "0 10px 24px rgba(255,105,180,0.2)",
+                      boxShadow: "0 10px 24px rgba(232,93,138,0.25)",
                       display: "block",
                       marginLeft: "auto",
                       marginRight: "auto",
                       animation: "imageZoom 0.45s ease-out",
+                      border: "3px solid rgba(255,255,255,0.8)",
                     }}
                   />
                 </div>
-                <h2 style={{ margin: "0 0 10px", color: "#7a4b2a", maxWidth: "700px", lineHeight: 1.7, fontFamily: "Georgia, serif", fontStyle: "italic" }}>
+                <h2 style={{ margin: "0 0 10px", color: "#4A3226", maxWidth: "700px", lineHeight: 1.7, fontFamily: "Georgia, serif", fontStyle: "italic" }}>
                   🎉 Mong em sẽ đạt được điều em muốn trong tương lai, cảm ơn em vì đã xuất hiện
                   trong cuộc đời chị, dù mối tình này có thể không đi đến cái kết mà chị muốn
                   chị vẫn rất trân trọng và yêu thương em.
                 </h2>
-                <p style={{ margin: "0 0 20px", color: "#7a4b62", lineHeight: 1.6 }}>
+                <p style={{ margin: "0 0 20px", color: "#8B5A6B", lineHeight: 1.6 }}>
                   
                 </p>
                 <button
@@ -768,12 +837,12 @@ trăng khuyết bình an
                   style={{
                     padding: "10px 22px",
                     borderRadius: "999px",
-                    border: "1px solid rgba(120,80,40,0.25)",
-                    background: "linear-gradient(135deg, #c7955e, #8f5c2f)",
+                    border: "1px solid rgba(232,93,138,0.4)",
+                    background: "linear-gradient(135deg, #E85D8A, #F06292)",
                     color: "white",
                     cursor: "pointer",
                     fontWeight: "bold",
-                    boxShadow: "0 8px 18px rgba(120,80,40,0.2)",
+                    boxShadow: "0 8px 18px rgba(140,60,90,0.25)",
                   }}
                 >
                   Close
@@ -825,8 +894,8 @@ trăng khuyết bình an
             </div>
 
             <div style={{ textAlign: "center", marginBottom: "18px" }}>
-              <p style={{ margin: "0 0 4px", color: "#8f5c2f", fontSize: "15px" }}> Our memories </p>
-              <h2 style={{ margin: "0", color: "#7a4b2a", fontSize: "24px" }}>📸 Photo Memory Board</h2>
+              <p style={{ margin: "0 0 4px", color: "#8f5c2f", fontSize: "15px" }}> ₊˚⊹♡🍰🍓♡⊹˚₊ </p>
+              <h2 style={{ margin: "0", color: "#7a4b2a", fontSize: "24px" }}>📸 ⋆. 𐙚˚࿔ BTĐ12072004 𝜗𝜚˚⋆🫧𓇼𓏲*ੈ✩‧₊˚🎐</h2>
             </div>
 
             <div style={{ display: "flex", justifyContent: "center", gap: "12px", marginBottom: "16px" }}>
@@ -945,7 +1014,7 @@ trăng khuyết bình an
                 textAlign: "center",
               }}
             >
-              <p style={{ margin: "0 0 8px", color: "#7a4b2a", lineHeight: 1.7 }}>
+              <p style={{ margin: "0 0 8px", color: "#8B5A6B", lineHeight: 1.7 }}>
                 ✨ Bấm vào từng ảnh để mở lời nhắn nhé
               </p>
               <p style={{ margin: "0", color: "#8f5c2f", fontStyle: "italic" }}>
@@ -1043,7 +1112,7 @@ trăng khuyết bình an
                   }}
                 />
                 <h3 style={{ margin: "0 0 8px", color: "#7a4b2a", fontFamily: "'Handlee', cursive", fontWeight: 600,whiteSpace: "pre-line" }}>{memories[selectedMemory].title}</h3>
-                <p style={{ margin: "0", color: "#7a4b2a", lineHeight: 1.8,  fontSize: "20px",whiteSpace: "pre-line" }}>{memories[selectedMemory].story}</p>
+                <p style={{ margin: "0", color: "#7a4b2a", lineHeight: 1.8,  fontSize: "20px" }}>{memories[selectedMemory].story}</p>
               </div>
             </div>
           )}
@@ -1133,18 +1202,16 @@ trăng khuyết bình an
         lineHeight: 1.9,
         color: "#7a4b2a",
         fontSize: "22px",
-        fontFamily: "'Handlee', cursive",
         marginBottom: "35px",
       }}
     >
       Thank you for spending your time
-looking through every page.
-I hope this little website
-can make you smile,
-even just for a moment.
+      looking through every page.
+      I hope this little website
+      can make you smile,
+      even just for a moment.
 
-♡
-
+      ♡
 
       <br /><br />
 
@@ -1156,41 +1223,64 @@ even just for a moment.
       Mong mọi điều tốt đẹp nhất sẽ đến với em.
     </p>
 
-    <iframe
-      width="720"
-      height="405"
-      src="https://www.youtube.com/embed/QgM0BnfF91Y"
-      title="Birthday Song"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowFullScreen
-      style={{
-        borderRadius: "18px",
-        border: "none",
-        boxShadow: "0 12px 30px rgba(0,0,0,.15)"
-      }}
-    />
+  <div
+  style={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "40px",
+    justifyContent: "center",
+    alignItems: "flex-start",
+  }}
+>
+  <iframe
+    width="360"
+    height="203"
+    src="https://www.youtube.com/embed/QgM0BnfF91Y"
+    title=""
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+    style={{
+      borderRadius: "18px",
+      border: "none",
+      boxShadow: "0 12px 30px rgba(0,0,0,.15)",
+    }}
+  />
+  <iframe
+    width="360"
+    height="203"
+    src="https://www.youtube.com/embed/-z0kdsATNHo"
+    title=""
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+    style={{
+      borderRadius: "18px",
+      border: "none",
+      boxShadow: "0 12px 30px rgba(0,0,0,.15)",
+    }}
+  />
+</div>
 
-    <button
-      onClick={() => setPage(6)}
-      style={{
-        marginTop: "40px",
-        padding: "12px 28px",
-        borderRadius: "999px",
-        border: "1px solid #c69c6d",
-        background: "#fff",
-        cursor: "pointer",
-        fontSize: "18px"
-      }}
-    >
-      🌸 a little love
-    </button>
-  </div>
+<button
+  onClick={() => setPage(6)}
+  style={{
+    marginTop: "40px",
+    padding: "12px 28px",
+    borderRadius: "999px",
+    border: "1px solid #c69c6d",
+    background: "#fff",
+    cursor: "pointer",
+    fontSize: "18px"
+  }}
+>
+  🌸 click
+</button>
+</div>
 )}
 {page === 6 && (
-  <div
-    style={{
-      minHeight: "100vh",
-      display: "flex",
+<div
+  style={{
+    minHeight: "100vh",
+    display: "flex",
       justifyContent: "center",
       alignItems: "center",
       flexDirection: "column",
@@ -1212,9 +1302,8 @@ even just for a moment.
   <br />
   Maybe someday when you look back,
   <br />
-  you'll remember this little website.
+  ♡ you'll remember this 🌷
   <br />
-  ♡ Made with love. 🌷
     </h1>
     <p
       style={{
@@ -1233,9 +1322,25 @@ trong hành trình sắp tới.
 Mong cho em an yên ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧ 
 Chị yêu em („• ֊ •„)੭ ₍₍⚞(˶˃ ꒳ ˂˶)⚟⁾⁾ 
 Cô gái sau này của em sẽ code cái web xịn hơn choa e 
-
-
-    </p>
+</p>
+<button
+onClick={() => {
+  setPage(1);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}}
+  style={{
+    marginTop: "40px",
+    padding: "12px 28px",
+    borderRadius: "999px",
+    border: "1px solid #c69c6d",
+    background: "#fff",
+    cursor: "pointer",
+    fontSize: "18px",
+  }}
+>
+   Back to the beginning
+  
+</button>
   </div>
 )}
     </>
